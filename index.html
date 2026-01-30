@@ -2,19 +2,132 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <title>Snake PWA</title>
+    <title>Neon Snake — Arcade</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#4CAF50" />
+    <meta name="theme-color" content="#0f0f2f" />
     <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/snake.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
+    <style id="dpad-inline">
+      /* Inline enforced D-pad styles (highest priority) */
+      .dpad {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        grid-template-rows: repeat(3, 1fr) !important;
+        gap: 6px !important;
+        width: 140px !important;
+        height: 140px !important;
+        margin: 6px auto !important;
+        align-items: center;
+        justify-items: center;
+      }
+      .dpad .dbtn {
+        width: 48px !important;
+        height: 48px !important;
+        border-radius: 10px !important;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        ) !important;
+        color: var(--neon1) !important;
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+      .dpad .up {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .dpad .left {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      .dpad .right {
+        grid-column: 3;
+        grid-row: 2;
+      }
+      .dpad .down {
+        grid-column: 2;
+        grid-row: 3;
+      }
+      .direction-pad {
+        display: none !important;
+      }
+      .controls {
+        display: block !important;
+      }
+    </style>
   </head>
   <body>
-    <h1>🐍 Snake PWA</h1>
-    <canvas id="game" width="300" height="300"></canvas>
-    <p>Puntaje: <span id="score">0</span></p>
+    <div class="app">
+      <header class="topbar">
+        <h1 class="brand">Neon Snake</h1>
+      </header>
+
+      <main class="container layout">
+        <div class="left" id="left">
+          <div class="game-wrap">
+            <canvas id="game" aria-label="Tablero del juego"></canvas>
+          </div>
+        </div>
+
+        <aside class="right" id="right" aria-label="Panel de controles">
+          <div class="panel score-panel">
+            <div class="score">Score: <strong id="score">0</strong></div>
+          </div>
+
+          <div class="controls-panel">
+            <!-- Replaced with robust D‑pad grid to avoid stacking issues -->
+            <div class="dpad" aria-hidden="false">
+              <div class="cell"></div>
+              <button class="btn dbtn up" id="btn-up" aria-label="Arriba">
+                ▲
+              </button>
+              <div class="cell"></div>
+
+              <button
+                class="btn dbtn left"
+                id="btn-left"
+                aria-label="Izquierda"
+              >
+                ◀
+              </button>
+              <div class="cell center" aria-hidden="true"></div>
+              <button
+                class="btn dbtn right"
+                id="btn-right"
+                aria-label="Derecha"
+              >
+                ▶
+              </button>
+
+              <div class="cell"></div>
+              <button class="btn dbtn down" id="btn-down" aria-label="Abajo">
+                ▼
+              </button>
+              <div class="cell"></div>
+            </div>
+
+            <div class="actions">
+              <button id="start" class="btn action">Start</button>
+              <button id="pause" class="btn action">Pause</button>
+              <button id="restart" class="btn action">Restart</button>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="hint">Swipe or use the on-screen buttons ✅</footer>
+    </div>
 
     <script src="game.js"></script>
-
     <script>
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("service-worker.js");
