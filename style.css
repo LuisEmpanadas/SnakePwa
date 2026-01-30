@@ -1,0 +1,10 @@
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+}
+
+canvas {
+  background: #000;
+  border: 3px solid #4caf50;
+}
